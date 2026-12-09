@@ -44,6 +44,19 @@ Nicolas Gallagher and Jonathan Neal http://necolas.github.com/normalize.css/
 	## Captions
 	## Galleries
 --------------------------------------------------------------*/
+.custom-pagination {
+  margin-top: 40px;
+}
+
+.custom-pagination .page-numbers {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.entry-header{
+	padding-top: 40px;
+}
 .wrapper {
   width: 100%;
   margin: 0px auto;

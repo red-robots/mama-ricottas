@@ -8,6 +8,9 @@
  * Copyright (c) 2016 Daniel Eden
  */
  // Prevents flicker when loading...
+  .entry-header{
+	padding-top: 40px;
+}
 .wow {
   visibility: hidden;
 }

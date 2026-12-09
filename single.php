@@ -12,20 +12,30 @@ get_header(); ?>
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main" role="main">
 
-		<?php
-		while ( have_posts() ) : the_post();
+		<?php while ( have_posts() ) : the_post(); ?>
 
-			get_template_part( 'template-parts/content', get_post_format() );
+				<div class="fullwidth clear">
+					<header class="entry-header" style="padding-top: 40px;">
+						<h1 class="entry-title"><?php the_title(); ?></h1>
+					</header>
 
-			the_post_navigation();
+					<?php 
+						$photo = get_the_post_thumbnail(); 
+					?>
 
-			// If comments are open or we have at least one comment, load up the comment template.
-			if ( comments_open() || get_comments_number() ) :
-				comments_template();
-			endif;
+					<?php if ( $photo ) { ?>
+					<div class="feat-image">
+						<?php echo the_post_thumbnail('large'); ?>
+					</div>
+					<?php } ?>
 
-		endwhile; // End of the loop.
-		?>
+<!-- 					<div class="entry-content <?php //echo ($photo) ? 'half':'full';?>"> -->
+					<div class="entry-content full">
+						<?php the_content(); ?>
+					</div>
+				</div>
+
+			<?php endwhile; ?>
 
 		</main><!-- #main -->
 	</div><!-- #primary -->

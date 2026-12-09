@@ -18,33 +18,46 @@
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>">
 <link href="https://fonts.googleapis.com/css?family=Damion|Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i|Raleway:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i&display=swap" rel="stylesheet">
 <script defer src="<?php bloginfo( 'template_url' ); ?>/assets/svg-with-js/js/fontawesome-all.js"></script>
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-25815643-7', 'auto');
-  ga('send', 'pageview');
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Inside the Kitchen: How Pasta Restaurants Master Sauce Pairing",
+  "description": ": Go behind the scenes of pasta restaurants to discover how expert chefs master sauce pairing, matching pasta shapes & flavors for the perfect Italian dish.",
+  "image": "https://www.mamaricottas.com/site/wp-content/uploads/2025/09/Pasta-Restaurant-Mama-Ricottas-min.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Mama Ricottas"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Mama Ricottas",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.mamaricottas.com/site/wp-content/uploads/2019/07/logo.png"
+    }
+  },
+  "datePublished": "2025-09-30",
+  "dateModified": "2025-09-30",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://pacostacosandtequila/how-restaurants-perfect-pasta-sauce-pairings"
+  }
+}
 </script>
+
+
+
 
 <!-- 
 Bellaworks one!!
-Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-131407606-4"></script>
 
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-131407606-4');
-</script>
 	
 	
 <?php wp_head(); ?>
+
+<meta name="google-site-verification" content="_OyrEGRttCyvqzfjNdOE0xOcD_4pq4dzHPL8kLs4HYc" />
+
 </head>
 
 <body <?php body_class(); ?>>

@@ -24,7 +24,7 @@
 		$phone = get_field('phone','option');
 		$hours = get_field('hours','option');
 	?>
-	<footer id="colophon" class="site-footer" role="contentinfo">
+	<footer id="colophon" class="site-footer1" role="contentinfo">
 		<?php if ($reservation_title && $reservation_link) { ?>
 		<div class="foottop clear">
 			<div class="wrapper text-center">
@@ -54,7 +54,12 @@
 						<?php if ($address || $phone) { ?>
 						<div class="foot-address col3">
 							<address>
-								<?php echo $address; ?>
+								<?php
+  $google_maps_url = 'https://www.google.com/maps?q=Mama+Ricotta%27s,+601+S+Kings+Dr+AA,+Charlotte,+NC+28204';
+?>
+<a href="<?php echo esc_url($google_maps_url); ?>" target="_blank" rel="noopener noreferrer">
+  <?php echo $address; ?>
+</a>
 								<?php if ($phone) { ?>
 								<div class="phone"><a href="<?php echo format_phone_number($phone); ?>"><?php echo $phone ?></a></div>
 								<?php } ?>
