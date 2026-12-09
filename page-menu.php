@@ -39,8 +39,8 @@ $banner = get_field("banner");
 						$link_before = '';
 						$link_after = '';
 						if ($menu_pdf) {
-							$link_before = '<a href="'.$menu_pdf.'" target="_blank">';
-							$link_after = '<a>';
+							$link_before = '<a href="'.$menu_pdf.'" target="_blank" rel="noopener">';
+							$link_after = '<span class="screen-reader-text new-tab-note"> (opens in a new tab)</span></a>';
 						}
 						if($menu_title) { ?>
 						<div class="menu-info">

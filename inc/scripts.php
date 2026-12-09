@@ -5,6 +5,14 @@
 function acstarter_scripts() {
 	wp_enqueue_style( 'acstarter-style', get_stylesheet_uri() );
 
+	// Accessibility fixes (plain CSS/JS, no build step), loaded after the main files.
+	wp_enqueue_style(
+		'acstarter-a11y',
+		get_template_directory_uri() . '/assets/css/a11y.css',
+		array( 'acstarter-style' ),
+		filemtime( get_template_directory() . '/assets/css/a11y.css' )
+	);
+
 	wp_deregister_script('jquery');
 		wp_register_script('jquery', 'https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js', false, '1.10.2', true);
 		wp_enqueue_script('jquery');
@@ -24,6 +32,14 @@ function acstarter_scripts() {
 			array(), '20120206', 
 			true 
 		);
+
+	wp_enqueue_script(
+		'acstarter-a11y',
+		get_template_directory_uri() . '/assets/js/a11y.js',
+		array( 'jquery', 'acstarter-custom' ),
+		filemtime( get_template_directory() . '/assets/js/a11y.js' ),
+		true
+	);
 
 	wp_enqueue_script( 
 		'font-awesome', 

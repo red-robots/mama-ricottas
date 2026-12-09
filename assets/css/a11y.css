@@ -1,0 +1,138 @@
+/*
+ * Accessibility fixes for the header and links (loaded after style.css,
+ * see inc/scripts.php). Plain CSS so it ships without a Sass rebuild.
+ * Breakpoint matches _structure.scss: $midwidth 930px.
+ */
+
+/* ------------------------------------------------------------------
+ * New-tab notes (.new-tab-note, screen-reader only).
+ * A footer script stored in the Insert Headers and Footers plugin strips
+ * "(...)" text from red sans-serif elements; the order options are red, so
+ * give the hidden note a colour that script leaves alone.
+ * ------------------------------------------------------------------ */
+.new-tab-note {
+	color: #000 !important;
+}
+
+/* ------------------------------------------------------------------
+ * 3. "Order Online" button (was <a href="#">). Same look as the
+ * .topmenu .menu a links next to it.
+ * ------------------------------------------------------------------ */
+.topmenu .menu .order-toggle {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	text-shadow: none;
+	background: #940b0b;
+	color: #FFF;
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: inherit;
+	text-align: left;
+	text-decoration: none;
+	text-transform: uppercase;
+	padding: 4px 10px 4px 20px;
+	position: relative;
+	cursor: pointer;
+}
+.topmenu .menu > li:first-child .order-toggle {
+	margin-left: 7px;
+	margin-right: 5px;
+}
+.topmenu .menu .order-toggle:before,
+.topmenu .menu .order-toggle:after {
+	content: "";
+	display: inline-block;
+	position: absolute;
+	top: 8px;
+	left: 7px;
+	width: 0;
+	height: 0;
+}
+.topmenu .menu .order-toggle:before {
+	border-left: 8px solid #FFF;
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+}
+.topmenu .menu .order-toggle:after {
+	border-left: 3px solid #940b0b;
+	border-top: 5px solid transparent;
+	border-bottom: 5px solid transparent;
+}
+.topmenu .menu .order-toggle:hover {
+	opacity: .45;
+}
+.topmenu .menu .order-toggle:hover,
+.topmenu .menu .order-toggle:focus,
+.topmenu .menu .order-toggle:active {
+	border: 0;
+	box-shadow: none;
+	background: #940b0b;
+}
+
+/* Close (was <a href="#">). */
+.order-options .closediv .close-order {
+	-webkit-appearance: none;
+	appearance: none;
+	cursor: pointer;
+	text-decoration: none;
+	display: inline-block;
+	margin: 0;
+	background: transparent;
+	box-shadow: none;
+	text-shadow: none;
+	color: #940b0b;
+	border: 1px solid #940b0b;
+	padding: 5px 10px 4px;
+	border-radius: 30px;
+	font-family: inherit;
+	text-transform: uppercase;
+	font-size: 11px;
+	line-height: 1;
+	font-weight: bold;
+}
+.order-options .closediv .close-order:hover {
+	color: #FFF;
+	background: #940b0b;
+	border-color: #940b0b;
+	box-shadow: none;
+}
+.order-options .closediv .close-order:focus,
+.order-options .closediv .close-order:active {
+	border-color: #940b0b;
+	box-shadow: none;
+}
+
+/* While the list is open the header sits above #content (both are
+ * z-index 100), so the lower options and Close aren't covered by the page. */
+.site-header.order-options-open {
+	z-index: 101;
+}
+
+/* ------------------------------------------------------------------
+ * Visible keyboard focus (the theme removes outlines on these).
+ * ------------------------------------------------------------------ */
+.topmenu .menu a:focus-visible,
+.topmenu .menu .order-toggle:focus-visible,
+.order-options .orderlink a:focus-visible,
+.order-options .closediv .close-order:focus-visible,
+.menu-toggle:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: -3px; /* inside: the top bar sits at the very top of the page */
+	box-shadow: none;
+}
+.order-options .orderlink a:focus-visible,
+.order-options .closediv .close-order:focus-visible {
+	outline-color: #940b0b;
+	outline-offset: -4px;
+	box-shadow: none;
+}
+.menu-toggle:focus-visible {
+	outline-color: #333;
+	box-shadow: none;
+}

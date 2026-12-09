@@ -4,16 +4,16 @@
 		$reservation_title = get_field('reservation_title','option');
 		$reservation_link = get_field('reservation_link','option');
 
-		$social[] = array('facebook','fab fa-facebook-square');
-		$social[] = array('instagram','fab fa-instagram');
-		$social[] = array('twitter','fab fa-twitter-square');
+		$social[] = array('facebook','fab fa-facebook-square','Facebook');
+		$social[] = array('instagram','fab fa-instagram','Instagram');
+		$social[] = array('twitter','fab fa-twitter-square','Twitter');
 		$social_links = array();
 		foreach($social as $s) {
 			$field = $s[0];
 			$val = get_field($field,'option');
 			$icon = $s[1];
 			if($val) {
-				$social_links[$field] = array($val,$icon);
+				$social_links[$field] = array($val,$icon,$s[2]);
 			}
 		}
 
@@ -28,7 +28,7 @@
 		<?php if ($reservation_title && $reservation_link) { ?>
 		<div class="foottop clear">
 			<div class="wrapper text-center">
-				<a class="fbtn" href="<?php echo $reservation_link ?>" target="_blank"><span class="mr-calendar"></span><?php echo $reservation_title ?></a>
+				<a class="fbtn" href="<?php echo $reservation_link ?>" target="_blank" rel="noopener"><span class="mr-calendar" aria-hidden="true"></span><?php echo $reservation_title ?><span class="screen-reader-text new-tab-note"> (opens in a new tab)</span></a>
 			</div>
 		</div>
 		<?php } ?>
@@ -44,7 +44,7 @@
 								<span class="sp span1">FOLLOW US</span>
 								<span class="sp span2">
 									<?php foreach ($social_links as $k=>$e) { ?>
-										<a class="<?php echo $k ?>" href="<?php echo $e[0] ?>" target="_blank"><i class="<?php echo $e[1] ?>"></i><span class="sr-only"><?php echo $k ?></span></a>
+										<a class="<?php echo $k ?>" href="<?php echo $e[0] ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( "Mama Ricotta's on " . $e[2] . ' (opens in a new tab)' ); ?>"><i class="<?php echo $e[1] ?>" aria-hidden="true"></i></a>
 									<?php } ?>
 								</span>
 							</div>
@@ -58,7 +58,7 @@
   $google_maps_url = 'https://www.google.com/maps?q=Mama+Ricotta%27s,+601+S+Kings+Dr+AA,+Charlotte,+NC+28204';
 ?>
 <a href="<?php echo esc_url($google_maps_url); ?>" target="_blank" rel="noopener noreferrer">
-  <?php echo $address; ?>
+  <?php echo $address; ?><span class="screen-reader-text new-tab-note"> (opens in a new tab)</span>
 </a>
 								<?php if ($phone) { ?>
 								<div class="phone"><a href="<?php echo format_phone_number($phone); ?>"><?php echo $phone ?></a></div>
@@ -89,7 +89,7 @@
 						?>
 						<div class="info">
 							<?php if ($attachment_link) { ?>
-								<a href="<?php echo $attachment_link ?>" target="_blank"><img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" /></a>
+								<a href="<?php echo $attachment_link ?>" target="_blank" rel="noopener"><img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" /><span class="screen-reader-text new-tab-note"> (opens in a new tab)</span></a>
 							<?php } else { ?>
 								<img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" />
 							<?php } ?>
@@ -98,7 +98,7 @@
 					</div>
 				</div>
 				<?php } ?>
-				<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank">BW</a></div>
+				<div class="siteby">Designed by <a href="https://bellaworksweb.com" target="_blank" rel="noopener">BW<span class="screen-reader-text new-tab-note"> (opens in a new tab)</span></a></div>
 			</div>
 		</div>
 

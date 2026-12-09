@@ -313,3 +313,49 @@ class WP_Image_Size_Limit {
 }
 $WP_Image_Size_Limit = new WP_Image_Size_Limit;
 add_action('admin_head', array($WP_Image_Size_Limit, 'load_styles'));
+/*-------------------------------------
+  Accessibility: new-tab notice on menu items
+  Menu items set to "Open link in a new tab" get a screen-reader note.
+  (assets/js/a11y.js covers any other target="_blank" link.)
+---------------------------------------*/
+function bellaworks_menu_new_tab_note( $title, $item, $args = null, $depth = 0 ) {
+  if ( isset( $item->target ) && '_blank' === $item->target && false === strpos( $title, 'new-tab-note' ) ) {
+    $title .= '<span class="screen-reader-text new-tab-note"> (opens in a new tab)</span>';
+  }
+  return $title;
+}
+add_filter( 'nav_menu_item_title', 'bellaworks_menu_new_tab_note', 10, 4 );
+
+function bellaworks_menu_new_tab_rel( $atts, $item, $args = null, $depth = 0 ) {
+  if ( isset( $atts['target'] ) && '_blank' === $atts['target'] ) {
+    $rel = isset( $atts['rel'] ) ? $atts['rel'] : '';
+    if ( ! preg_match( '/\bnoopener\b/', $rel ) ) {
+      $atts['rel'] = trim( $rel . ' noopener' );
+    }
+  }
+  return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'bellaworks_menu_new_tab_rel', 10, 4 );
+
+/*-------------------------------------
+  Accessibility: "Order Online" is a button, not a link to "#"
+  The Top Menu item with URL "#" only opens the order options list in
+  header.php (#order-options), so output a real button that says whether
+  the list is open. a11y.js does the opening/closing.
+---------------------------------------*/
+function bellaworks_order_online_button( $item_output, $item, $depth, $args ) {
+  if ( 0 !== (int) $depth || ! isset( $args->menu_id ) || 'top-menu' !== $args->menu_id ) {
+    return $item_output;
+  }
+  if ( '#' !== trim( (string) $item->url ) || false === stripos( $item->title, 'order' ) ) {
+    return $item_output;
+  }
+  if ( ! function_exists( 'get_field' ) || ! get_field( 'order_options', 'option' ) ) {
+    return $item_output;
+  }
+  return sprintf(
+    '<button type="button" id="order-online-toggle" class="order-toggle" aria-expanded="false" aria-controls="order-options">%s</button>',
+    esc_html( $item->title )
+  );
+}
+add_filter( 'walker_nav_menu_start_el', 'bellaworks_order_online_button', 10, 4 );

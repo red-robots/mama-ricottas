@@ -77,15 +77,6 @@ jQuery(document).ready(function ($) {
 		}
 	});
 
-	/* Order Online Dropdown */
-	$(document).on("click","#top-menu #menu-item-90 a",function(e){
-		e.preventDefault();
-		$(".order-options").toggleClass('open');
-	});
-
-	$(document).on("click","#close-order",function(e){
-		e.preventDefault();
-		$(".order-options").removeClass('open');
-	});
+	/* Order Online dropdown: handled in assets/js/a11y.js (button with aria-expanded). */
 
 });// END #####################################    END

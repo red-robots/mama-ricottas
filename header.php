@@ -72,14 +72,21 @@ $btnLink = get_field('button_link', 'option');
 // echo '</pre>';
 
 if( $active[0] == 'turnon' && is_front_page() ) { ?>
+	<?php
+	// The offer is usually just an image with no alt text, so give the link a name.
+	$offer_label = trim( wp_strip_all_tags( (string) $offer ) );
+	if ( ! $offer_label ) {
+		$offer_label = $btnText ? wp_strip_all_tags( $btnText ) : 'Gift cards';
+	}
+	?>
 	<div style="display: none;">
 		<div class='ajax popup' >
-			<a href="<?php echo $btnLink; ?>" target="_blank">
+			<a href="<?php echo $btnLink; ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $offer_label . ' (opens in a new tab)' ); ?>">
 				<?php echo $offer; ?>
 			</a>
 		<br>
 			<div class="view-btn">
-				<a href="<?php echo $btnLink; ?>" target="_blank"><?php echo $btnText; ?></a>
+				<a href="<?php echo $btnLink; ?>" target="_blank" rel="noopener"><?php echo $btnText; ?><span class="screen-reader-text new-tab-note"> (opens in a new tab)</span></a>
 			</div>
 		</div>
 	</div>
@@ -106,23 +113,25 @@ if( $active[0] == 'turnon' && is_front_page() ) { ?>
 					<?php wp_nav_menu( array( 'menu' => 'Top Menu', 'menu_id' => 'top-menu', 'container'=>false ) ); ?>
 					<?php $order_options = get_field('order_options','option'); ?>
 					<?php if ($order_options) { ?>
-					<div class="order-options">
+					<?php // Opened by the "Order Online" button in the Top Menu (see bellaworks_order_online_button() in inc/theme.php and assets/js/a11y.js). ?>
+					<div class="order-options" id="order-options">
 						<?php foreach ($order_options as $o) { 
 							$o_link = $o['link'];
 							$o_logo = $o['logo'];  
 							$o_text = $o['text']; ?>
 							<?php if ($o_link && $o_logo) { ?>
 								<div class="orderlink">
-									<a href="<?php echo $o_link ?>" target="_blank">
-										<img src="<?php echo $o_logo['url'] ?>" alt="$o_logo['title']">
+									<a href="<?php echo $o_link ?>" target="_blank" rel="noopener">
+										<img src="<?php echo $o_logo['url'] ?>" alt="<?php echo $o_text ? '' : esc_attr( $o_logo['alt'] ? $o_logo['alt'] : $o_logo['title'] ); ?>">
 										<?php if ($o_text) { ?>
 										<span class="text"><?php echo $o_text ?></span>	
 										<?php } ?>
+										<span class="screen-reader-text new-tab-note"> (opens in a new tab)</span>
 									</a>
 								</div>
 							<?php } ?>	
 						<?php } ?>
-						<div class="closediv clear"><a href="#" id="close-order">Close</a></div>
+						<div class="closediv clear"><button type="button" id="close-order" class="close-order">Close</button></div>
 					</div>
 					<?php } ?>
 				</div>
@@ -140,8 +149,8 @@ if( $active[0] == 'turnon' && is_front_page() ) { ?>
 
 
 			<nav id="site-navigation" class="main-navigation clear" role="navigation">
-				<button id="toggleMenu" class="menu-toggle" aria-controls="primary-menu" aria-expanded="true"><span class="sr-only">MENU</span><span class="bar"></span></button>
-				<div class="navwrap clear">
+				<button type="button" id="toggleMenu" class="menu-toggle" aria-controls="site-navwrap" aria-expanded="false"><span class="sr-only">MENU</span><span class="bar" aria-hidden="true"></span></button>
+				<div class="navwrap clear" id="site-navwrap">
 					<?php wp_nav_menu( array( 'menu' => 'Main Menu Left', 'menu_id' => 'menu-left', 'container_class'=>'menudiv mleft' ) ); ?>
 					<?php wp_nav_menu( array( 'menu' => 'Main Menu Right', 'menu_id' => 'menu-right', 'container_class'=>'menudiv mright' ) ); ?>
 				</div>

@@ -14,22 +14,24 @@ if($sitemap) { ?>
 	<ul class="linklist">
 		<?php foreach($sitemap as $a) { 
 			$external_link = ( isset($a->external_link) && $a->external_link ) ? $a->external_link:'';
-			$target_link = ($external_link) ? ' target="_blank"':'';
+			$target_link = ($external_link) ? ' target="_blank" rel="noopener"':'';
+			$target_note = ($external_link) ? '<span class="screen-reader-text new-tab-note"> (opens in a new tab)</span>':'';
 			$children  = ( isset($a->menu_children) ) ? $a->menu_children : '';
 			$parent_title = $a->post_title;
 			$parent_url = ($external_link) ? $external_link : $a->url;
 		?>
 		<li>
-			<a class="parentlink"  href="<?php echo $parent_url; ?>"<?php echo $target_link;?>><?php echo $parent_title;?></a>
+			<a class="parentlink"  href="<?php echo $parent_url; ?>"<?php echo $target_link;?>><?php echo $parent_title;?><?php echo $target_note; ?></a>
 			<?php if($children) { ?>
             <ul class="children-links">
                 <?php foreach($children as $c) { 
                 	$c_external_link = ( isset($c->external_link) && $c->external_link ) ? $c->external_link:'';
-					$c_target_link = ($c_external_link) ? ' target="_blank"':'';
+					$c_target_link = ($c_external_link) ? ' target="_blank" rel="noopener"':'';
+					$c_target_note = ($c_external_link) ? '<span class="screen-reader-text new-tab-note"> (opens in a new tab)</span>':'';
 					$child_link = ($c_external_link) ? $c_external_link : $c->url;
                 ?>
                 <li>
-                    <a class="childlink" href="<?php echo $child_link; ?>"<?php echo $c_target_link;?>><?php echo $c->post_title; ?></a>
+                    <a class="childlink" href="<?php echo $child_link; ?>"<?php echo $c_target_link;?>><?php echo $c->post_title; ?><?php echo $c_target_note; ?></a>
                 </li>
                 <?php } ?>
             </ul>
