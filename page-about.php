@@ -13,7 +13,8 @@ $banner = get_field("banner");
 			<?php while ( have_posts() ) : the_post(); ?>
 
 				<header class="entry-header">
-					<h1 class="entry-title" style="display:none;"><?php the_title(); ?></h1>
+					<?php // Visually hidden; it was display:none, which hid it from screen readers too. ?>
+					<h1 class="entry-title screen-reader-text"><?php the_title(); ?></h1>
 				</header>
 				<?php 
 					$photo = get_field('photo'); 
@@ -25,7 +26,7 @@ $banner = get_field("banner");
 				<div class="medwrap clear">
 					<?php if ( $photo ) { ?>
 					<div class="feat-image">
-						<img src="<?php echo $photo['url'] ?>" alt="<?php echo $photo['title'] ?>" />
+						<img src="<?php echo $photo['url'] ?>" alt="<?php echo esc_attr( $photo['title'] ) ?>" />
 					</div>
 					<?php } ?>
 

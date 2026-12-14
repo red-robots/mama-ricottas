@@ -359,3 +359,53 @@ function bellaworks_order_online_button( $item_output, $item, $depth, $args ) {
   );
 }
 add_filter( 'walker_nav_menu_start_el', 'bellaworks_order_online_button', 10, 4 );
+
+/*-------------------------------------
+  Accessibility: empty headings.
+  Editors have used empty headings (<h2>&nbsp;</h2>, <h2><strong><br></strong></h2>)
+  as spacers. Screen readers announce them as blank headings. Keep them for
+  the spacing, but hide them from assistive tech so nothing looks different.
+---------------------------------------*/
+function bellaworks_hide_empty_headings( $content ) {
+	if ( false === stripos( $content, '<h' ) ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'#<h([1-6])(\s[^>]*)?>((?:\s|&nbsp;|&\#160;|\xC2\xA0|<br\s*/?>|</?(?:strong|b|em|i|span)(?:\s[^>]*)?>)*)</h\1>#i',
+		function ( $m ) {
+			$attrs = isset( $m[2] ) ? $m[2] : '';
+			if ( false !== stripos( $attrs, 'aria-hidden' ) ) {
+				return $m[0];
+			}
+			return '<h' . $m[1] . $attrs . ' aria-hidden="true">' . $m[3] . '</h' . $m[1] . '>';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'bellaworks_hide_empty_headings', 20 );
+
+/*-------------------------------------
+  Accessibility: heading levels in page content.
+  Templates print the page title as the <h1>. Some content then starts at
+  <h3> (Contact: "Hours", "Stay in Touch"; Blog: the [custom_blog_cards]
+  post titles), skipping level 2. When the content has no (visible-to-AT)
+  <h1>/<h2>, announce
+  its h3-h6 one level up (aria-level only, so nothing changes visually).
+---------------------------------------*/
+function bellaworks_content_heading_levels( $content ) {
+	if ( false === stripos( $content, '<h' ) || preg_match( '/<h[12](?=[\s>])(?![^>]*aria-hidden)/i', $content ) ) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'#<h([3-6])(\s[^>]*)?>#i',
+		function ( $m ) {
+			$attrs = isset( $m[2] ) ? $m[2] : '';
+			if ( false !== stripos( $attrs, 'aria-level' ) || false !== stripos( $attrs, 'aria-hidden' ) ) {
+				return $m[0];
+			}
+			return '<h' . $m[1] . $attrs . ' aria-level="' . ( (int) $m[1] - 1 ) . '">';
+		},
+		$content
+	);
+}
+add_filter( 'the_content', 'bellaworks_content_heading_levels', 21 );

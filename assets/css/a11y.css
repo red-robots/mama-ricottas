@@ -136,3 +136,12 @@
 	outline-color: #333;
 	box-shadow: none;
 }
+
+/* ------------------------------------------------------------------
+ * #page gets programmatic focus after the homepage pop-up closes
+ * (footer.php), so keyboard users start again from the top. It is not
+ * a control, so it shows no focus ring.
+ * ------------------------------------------------------------------ */
+#page:focus {
+	outline: none;
+}

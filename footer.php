@@ -61,7 +61,7 @@
   <?php echo $address; ?><span class="screen-reader-text new-tab-note"> (opens in a new tab)</span>
 </a>
 								<?php if ($phone) { ?>
-								<div class="phone"><a href="<?php echo format_phone_number($phone); ?>"><?php echo $phone ?></a></div>
+								<div class="phone"><a href="tel:<?php echo format_phone_number($phone); ?>"><?php echo $phone ?></a></div>
 								<?php } ?>
 							</address>
 						</div>
@@ -91,7 +91,7 @@
 							<?php if ($attachment_link) { ?>
 								<a href="<?php echo $attachment_link ?>" target="_blank" rel="noopener"><img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" /><span class="screen-reader-text new-tab-note"> (opens in a new tab)</span></a>
 							<?php } else { ?>
-								<img src="<?php echo $p['url'] ?>" alt="<?php echo $p['title'] ?>" />
+								<img src="<?php echo $p['url'] ?>" alt="<?php echo esc_attr( $p['title'] ) ?>" />
 							<?php } ?>
 						</div>	
 						<?php } ?>
@@ -176,7 +176,24 @@ if( $active[0] == 'turnon' && is_front_page() ) {
 	<script type="text/javascript">
 		jQuery(document).ready(function ($) {
 			// Popup
-			$.colorbox({inline:true, href:".ajax"});
+			// Accessibility: name the dialog, mark it modal, and put focus
+			// somewhere sensible after it closes (it opens on load, so there
+			// is no earlier focus to return to). No visual change.
+			$.colorbox({
+				inline: true,
+				href: ".ajax",
+				returnFocus: false,
+				onComplete: function () {
+					$('#colorbox').attr({ 'aria-modal': 'true', 'aria-label': 'Special offer' });
+				},
+				onClosed: function () {
+					var page = document.getElementById('page');
+					if (page) {
+						page.setAttribute('tabindex', '-1');
+						page.focus({ preventScroll: true });
+					}
+				}
+			});
 		});
 	</script>
 <?php }} ?>

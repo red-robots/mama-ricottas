@@ -8,7 +8,7 @@
 	$styles = ($video_thumb ) ? ' style="background-image:url('.$video_thumb['url'].')"':'';
 
 	if ($image || $video) { ?>
-	<div class="hero clear">
+	<div class="hero clear" role="region" aria-label="<?php echo ($type=='video') ? 'Featured video' : 'Featured image'; ?>">
 		<?php if ($type=='video') { ?>
 			<?php if ($video) { ?>
 			<div class="videowrap"<?php echo $styles ?>>
@@ -29,7 +29,7 @@
 		<?php } else { ?>
 
 			<?php if ($image) { ?>
-			<img class="hero-image" src="<?php echo $image['url'] ?>" alt="<?php echo $image['title'] ?>" />
+			<img class="hero-image" src="<?php echo $image['url'] ?>" alt="<?php echo esc_attr( $image['title'] ) ?>" />
 			<?php } ?>
 
 		<?php } ?>
@@ -40,8 +40,8 @@
 
 	<?php $banner = get_field("banner"); ?>
 	<?php if ($banner) { ?>
-	<div class="hero sub">
-		<img class="hero-image" src="<?php echo $banner['url'] ?>" alt="<?php echo $banner['title'] ?>" />
+	<div class="hero sub" role="region" aria-label="Featured image">
+		<img class="hero-image" src="<?php echo $banner['url'] ?>" alt="<?php echo esc_attr( $banner['title'] ) ?>" />
 	</div>	
 	<?php } ?>
 
